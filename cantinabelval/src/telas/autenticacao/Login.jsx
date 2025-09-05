@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import './Login.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faEyeSlash, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { UsuarioService } from '../../services';
 
 function Login() {
@@ -11,8 +9,6 @@ function Login() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-
-  const mostrarSenha = () => setSenhaVisivel(!senhaVisivel);
 
   const validarFormulario = async (e) => {
     e.preventDefault();
@@ -27,7 +23,6 @@ function Login() {
       const usuario = await UsuarioService.signin(email, senha);
       
       if (usuario) {
-        // Login bem-sucedido
         if (usuario.nivelAcesso === 'ADMIN') {
           navigate('/telainicio');
         } else {
@@ -46,88 +41,76 @@ function Login() {
     }
   };
 
-  const voltarParaApp = () => navigate('/');
-  const irParaCadastro = () => navigate('/cadastroaluno');
-
   return (
-    <div className="login-container">
-      <div className="login-background">
-        <div className="floating-elements">
-          <div className="element">🍔</div>
-          <div className="element">🍟</div>
-          <div className="element">🥤</div>
-          <div className="element">🍕</div>
-          <div className="element">🌮</div>
-        </div>
-      </div>
-      
-      <div className="login-header">
-        <button className="back-button" onClick={voltarParaApp}>
-          <FontAwesomeIcon icon={faArrowLeft} />
-        </button>
-        <h1>Entrar</h1>
-        <div></div>
-      </div>
-
-      <div className="login-content">
-        <div className="brand-section">
-          <div className="brand-logo">
-            <span className="logo-icon">🍔</span>
-            <h2>FinnFood</h2>
+    <div className="wizard-container">
+      <div className="wizard-card">
+        <div className="step-indicator">
+          <span className="step-text">Fazer Login</span>
+          <div className="dots">
+            <div className="dot active"></div>
           </div>
-          <p className="brand-subtitle">Bem-vindo de volta!</p>
         </div>
 
-        <form onSubmit={validarFormulario} className="login-form">
-          <div className="input-container">
-            <input
-              type="email"
-              placeholder="Digite seu email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="form-input"
-              required
-            />
+        <div className="step-content">
+          <div className="step-panel">
+            <div className="step-icon">👋</div>
+            <h2>Bem-vindo de volta!</h2>
+            <p>Entre com suas credenciais para continuar</p>
+            
+            <form onSubmit={validarFormulario}>
+              <div className="input-field">
+                <input
+                  type="email"
+                  placeholder="Digite seu email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoFocus
+                />
+              </div>
+
+              <div className="input-field">
+                <input
+                  type={senhaVisivel ? "text" : "password"}
+                  placeholder="Digite sua senha"
+                  value={senha}
+                  onChange={(e) => setSenha(e.target.value)}
+                  required
+                />
+                <button 
+                  type="button" 
+                  className="eye-btn"
+                  onClick={() => setSenhaVisivel(!senhaVisivel)}
+                >
+                  {senhaVisivel ? '🙈' : '👁️'}
+                </button>
+              </div>
+
+              <div className="forgot-section">
+                <Link to="/esqueceu" className="forgot-link">
+                  Esqueceu sua senha?
+                </Link>
+              </div>
+
+              <button type="submit" className="login-btn" disabled={loading}>
+                {loading ? (
+                  <>
+                    <span className="loading-spinner"></span>
+                    Entrando...
+                  </>
+                ) : (
+                  <>
+                    Entrar
+                    <span className="btn-arrow">→</span>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
+        </div>
 
-          <div className="input-container">
-            <input
-              type={senhaVisivel ? "text" : "password"}
-              placeholder="Digite sua senha"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              className="form-input"
-              required
-            />
-            <button 
-              type="button" 
-              className="password-toggle"
-              onClick={mostrarSenha}
-            >
-              <FontAwesomeIcon icon={senhaVisivel ? faEyeSlash : faEye} />
-            </button>
-          </div>
-
-          <div className="form-options">
-            <button type="button" className="forgot-link" onClick={() => navigate('/esqueceu')}>
-              Esqueceu sua senha?
-            </button>
-          </div>
-
-          <button 
-            type="submit" 
-            className={`login-button ${loading ? 'loading' : ''}`}
-            disabled={loading}
-          >
-            {loading ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
-
-        <div className="signup-section">
-          <p>Não tem uma conta?</p>
-          <button className="signup-button" onClick={irParaCadastro}>
-            Criar conta
-          </button>
+        <div className="wizard-footer">
+          <p>Não tem conta? <Link to="/cadastroaluno">Criar conta</Link></p>
         </div>
       </div>
     </div>

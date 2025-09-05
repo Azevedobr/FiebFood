@@ -20,18 +20,36 @@ const signup = (nome, email, password) => {
 };
 
 const signin = async (email, senha) => {
-    const response = await httpClient.post('/usuario/login', {
-        email,
-        senha,
-    });
-    if (response.data) {
-        localStorage.setItem("user", JSON.stringify(response.data));
+    try {
+        const response = await fetch('http://localhost:8080/usuario/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, senha })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        if (data) {
+            localStorage.setItem("user", JSON.stringify(data));
+        }
+        return data;
+    } catch (error) {
+        console.error('Erro no signin:', error);
+        throw error;
     }
-    return response.data;
 };
 
 const logout = () => {
     localStorage.removeItem("user");
+};
+
+const logoutWithDeactivation = async () => {
+    logout();
 };
 
 const getCurrentUser = () => {
@@ -78,12 +96,35 @@ const updateProfile = (id, data) => {
     return httpClient.put(API_ROUTES.USUARIO.UPDATE_PROFILE(id), data);
 };
 
-const cadastrarAluno = (data) => {
-    return httpClient.post('/usuario/signup', {
-        nome: data.nome,
-        email: data.email,
-        senha: data.senha
-    });
+const cadastrarAluno = async (data) => {
+    try {
+        // Tentar criar conta normalmente
+        const response = await httpClient.post('/usuario/signup', {
+            nome: data.nome,
+            email: data.email,
+            senha: data.senha
+        });
+        return response;
+    } catch (error) {
+        // Se der erro de email já existe, tentar reativar conta inativa
+        if (error.response?.status === 400) {
+            try {
+                const userResponse = await httpClient.get(`/usuario/findByEmail/${data.email}`);
+                if (userResponse.data) {
+                    // Reativar e atualizar dados
+                    await httpClient.put(`/usuario/reativar/${userResponse.data.id}`);
+                    await httpClient.put(`/usuario/editar/${userResponse.data.id}`, {
+                        nome: data.nome,
+                        senha: data.senha
+                    });
+                    return userResponse;
+                }
+            } catch (reactivateError) {
+                console.error('Erro ao reativar conta:', reactivateError);
+            }
+        }
+        throw error;
+    }
 };
 
 const UsuarioService = {
@@ -94,6 +135,7 @@ const UsuarioService = {
     signup,
     signin,
     logout,
+    logoutWithDeactivation,
     getCurrentUser,
     create,
     update,

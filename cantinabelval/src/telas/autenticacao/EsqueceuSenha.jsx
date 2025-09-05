@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import './EsqueceuSenha.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 function EsqueceuSenha() {
   const [email, setEmail] = useState('');
@@ -24,63 +22,53 @@ function EsqueceuSenha() {
     }, 1500);
   };
 
-  const voltar = () => navigate('/entraraluno');
-
   return (
-    <div className="login-container">
-      <div className="login-background">
-        <div className="floating-elements">
-          <div className="element">🍔</div>
-          <div className="element">🍟</div>
-          <div className="element">🥤</div>
-          <div className="element">🍕</div>
-          <div className="element">🌮</div>
-        </div>
-      </div>
-      
-      <div className="login-header">
-        <button className="back-button" onClick={voltar}>
-          <FontAwesomeIcon icon={faArrowLeft} />
-        </button>
-        <h1>Recuperar Senha</h1>
-        <div></div>
-      </div>
-
-      <div className="login-content">
-        <div className="brand-section">
-          <div className="brand-logo">
-            <span className="logo-icon">🔐</span>
-            <h2>FinnFood</h2>
+    <div className="wizard-container">
+      <div className="wizard-card">
+        <div className="step-indicator">
+          <span className="step-text">Recuperar Senha</span>
+          <div className="dots">
+            <div className="dot active"></div>
           </div>
-          <p className="brand-subtitle">Vamos recuperar sua senha!</p>
         </div>
 
-        <form onSubmit={enviarRecuperacao} className="login-form">
-          <div className="input-container">
-            <input
-              type="email"
-              placeholder="Digite seu email cadastrado"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="form-input"
-              required
-            />
+        <div className="step-content">
+          <div className="step-panel">
+            <div className="step-icon">🔐</div>
+            <h2>Esqueceu sua senha?</h2>
+            <p>Digite seu email e enviaremos instruções para recuperá-la</p>
+            
+            <form onSubmit={enviarRecuperacao}>
+              <div className="input-field">
+                <input
+                  type="email"
+                  placeholder="Digite seu email cadastrado"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  autoFocus
+                />
+              </div>
+
+              <button type="submit" className="login-btn" disabled={loading}>
+                {loading ? (
+                  <>
+                    <span className="loading-spinner"></span>
+                    Enviando...
+                  </>
+                ) : (
+                  <>
+                    Enviar Instruções
+                    <span className="btn-arrow">→</span>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
+        </div>
 
-          <button 
-            type="submit" 
-            className={`login-button ${loading ? 'loading' : ''}`}
-            disabled={loading}
-          >
-            {loading ? 'Enviando...' : 'Enviar Instruções'}
-          </button>
-        </form>
-
-        <div className="signup-section">
-          <p>Lembrou da senha?</p>
-          <button className="signup-button" onClick={voltar}>
-            Voltar ao login
-          </button>
+        <div className="wizard-footer">
+          <p>Lembrou da senha? <Link to="/entraraluno">Voltar ao login</Link></p>
         </div>
       </div>
     </div>

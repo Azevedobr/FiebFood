@@ -144,23 +144,34 @@ function EditarPerfil() {
     }
   };
 
-  const handleDeleteAccount = () => {
-    if (window.confirm('⚠️ ATENÇÃO: Tem certeza que deseja excluir sua conta?\n\nEsta ação é IRREVERSÍVEL e você perderá:\n• Todos os seus dados\n• Histórico de pedidos\n• Preferências salvas\n\nDigite "EXCLUIR" para confirmar:')) {
-      const confirmacao = prompt('Digite "EXCLUIR" para confirmar a exclusão da conta:');
-      if (confirmacao === 'EXCLUIR') {
+  const handleDeleteAccount = async () => {
+    if (window.confirm('⚠️ ATENÇÃO: Tem certeza que deseja excluir sua conta?\n\nEsta ação irá inativar sua conta e você poderá criar uma nova com o mesmo email.')) {
+      try {
+        const usuario = UsuarioService.getCurrentUser();
+        if (usuario) {
+          await fetch(`http://localhost:8080/usuario/inativar/${usuario.id}`, {
+            method: 'PUT'
+          });
+        }
         UsuarioService.logout();
-        alert('Conta excluída com sucesso!');
+        alert('Conta inativada com sucesso!');
         navigate('/');
-      } else {
-        alert('Exclusão cancelada.');
+      } catch (error) {
+        console.error('Erro ao inativar conta:', error);
+        alert('Erro ao inativar conta!');
       }
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (window.confirm('Tem certeza que deseja sair da sua conta?')) {
-      UsuarioService.logout();
-      navigate('/entraraluno');
+      try {
+        await UsuarioService.logoutWithDeactivation();
+        navigate('/entraraluno');
+      } catch (error) {
+        console.error('Erro ao fazer logout:', error);
+        navigate('/entraraluno');
+      }
     }
   };
 

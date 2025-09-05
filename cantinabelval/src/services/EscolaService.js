@@ -53,6 +53,10 @@ const logout = () => {
     localStorage.removeItem("escola");
 };
 
+const logoutWithDeactivation = async () => {
+    logout();
+};
+
 const getCurrentEscola = () => {
     return JSON.parse(localStorage.getItem("escola"));
 };
@@ -64,6 +68,7 @@ const EscolaService = {
     update,
     login,
     logout,
+    logoutWithDeactivation,
     getCurrentEscola,
     inativar,
     reativar,
