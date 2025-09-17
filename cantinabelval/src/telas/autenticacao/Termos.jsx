@@ -18,7 +18,7 @@ const Termos = () => {
         <div className="termos-section">
           <h2>1. Aceitação dos Termos</h2>
           <p>
-            Ao utilizar o FinnFood, você concorda com estes Termos de Serviço. 
+            Ao utilizar o FiebFood, você concorda com estes Termos de Serviço. 
             Se você não concordar com qualquer parte destes termos, não deve usar nosso serviço.
           </p>
         </div>
@@ -26,7 +26,7 @@ const Termos = () => {
         <div className="termos-section">
           <h2>2. Descrição do Serviço</h2>
           <p>
-            O FinnFood é uma plataforma digital que conecta alunos às cantinas escolares, 
+            O FiebFood é uma plataforma digital que conecta alunos às cantinas escolares, 
             permitindo pedidos online, pagamentos digitais e retirada agendada de produtos.
           </p>
         </div>
@@ -42,7 +42,7 @@ const Termos = () => {
 
         <div className="termos-section">
           <h2>4. Uso Aceitável</h2>
-          <p>Você concorda em usar o FinnFood apenas para:</p>
+          <p>Você concorda em usar o FiebFood apenas para:</p>
           <ul>
             <li>Fazer pedidos legítimos na cantina escolar</li>
             <li>Fornecer informações precisas</li>
@@ -72,7 +72,7 @@ const Termos = () => {
         <div className="termos-section">
           <h2>7. Limitação de Responsabilidade</h2>
           <p>
-            O FinnFood não se responsabiliza por danos indiretos, incidentais ou 
+            O FiebFood não se responsabiliza por danos indiretos, incidentais ou 
             consequenciais decorrentes do uso de nossos serviços. Nossa responsabilidade 
             é limitada ao valor do pedido em questão.
           </p>
@@ -101,7 +101,7 @@ const Termos = () => {
             Para dúvidas sobre estes Termos de Serviço, entre em contato conosco:
           </p>
           <ul>
-            <li>📧 Email: suporte@finnfood.com</li>
+            <li>📧 Email: suporte@fiebfood.com</li>
             <li>📱 WhatsApp: (11) 99999-9999</li>
             <li>🏫 Endereço: ITB Brasílio Flores de Azevedo</li>
           </ul>

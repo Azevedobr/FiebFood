@@ -30,13 +30,13 @@ void main() {
   runApp(
     ChangeNotifierProvider(
       create: (context) => AppProvider(),
-      child: const FinnTechApp(),
+      child: const FiebFoodApp(),
     ),
   );
 }
 
-class FinnTechApp extends StatelessWidget {
-  const FinnTechApp({super.key});
+class FiebFoodApp extends StatelessWidget {
+  const FiebFoodApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class FinnTechApp extends StatelessWidget {
       builder: (context, appProvider, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'FinnTech',
+          title: 'FiebFood',
           theme: AppTheme.darkTheme,
           initialRoute: '/',
           routes: {
@@ -115,7 +115,7 @@ class SplashScreen extends StatelessWidget {
                 ).animate().scale(duration: 800.ms, curve: Curves.elasticOut),
                 const SizedBox(height: 40),
                 Text(
-                  'FinnTech',
+                  'FiebFood',
                   style: GoogleFonts.poppins(
                     fontSize: MediaQuery.of(context).size.width * 0.1,
                     fontWeight: FontWeight.bold,

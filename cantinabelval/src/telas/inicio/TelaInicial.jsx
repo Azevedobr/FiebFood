@@ -57,7 +57,7 @@ const TelaInicial = () => {
               <span className="logo-gradient">🍽️</span>
             </div>
             <div className="logo-text">
-              <h1 className="telainicio-logo">FinnFood</h1>
+              <h1 className="telainicio-logo">FiebFood</h1>
               <span className="telainicio-logo-subtitle">Cantina Digital</span>
             </div>
           </div>

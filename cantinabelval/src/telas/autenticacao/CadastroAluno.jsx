@@ -155,7 +155,7 @@ function CadastroAluno() {
             <div className="step-panel success">
               <div className="success-icon">🎉</div>
               <h2>Conta criada com sucesso!</h2>
-              <p>Bem-vindo à FinnTech Cantina, {nome}!</p>
+              <p>Bem-vindo à FiebTech Cantina, {nome}!</p>
               <button onClick={() => navigate('/entraraluno')} className="login-btn">
                 Fazer Login
               </button>

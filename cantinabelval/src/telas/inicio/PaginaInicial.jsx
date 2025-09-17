@@ -10,13 +10,13 @@ const PaginaInicial = () => {
         <div className="header-content">
           <div className="logo">
             <span className="logo-icon">🍽️</span>
-            <span className="logo-text">FinnTech Cantina</span>
+            <span className="logo-text">FiebFood</span>
           </div>
           <nav className="nav-menu">
             <a href="#features" className="nav-link">Recursos</a>
             <a href="#benefits" className="nav-link">Benefícios</a>
             <a href="#testimonials" className="nav-link">Depoimentos</a>
-            <a href="#pricing" className="nav-link">Preços</a>
+            <a href="#pricing" className="nav-link">Como Funciona</a>
           </nav>
           <div className="header-actions">
             <Link to="/entraraluno" className="btn-login">Entrar</Link>
@@ -124,7 +124,7 @@ const PaginaInicial = () => {
         <div className="benefits-content">
           <div className="benefits-text">
             <h2 className="benefits-title">
-              Por que escolher o <span className="gradient-text">FinnTech Cantina?</span>
+              Por que escolher o <span className="gradient-text">FiebFood?</span>
             </h2>
             <div className="benefits-list">
               <div className="benefit-item">
@@ -234,70 +234,60 @@ const PaginaInicial = () => {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="pricing-section">
+      {/* How It Works */}
+      <section id="pricing" className="how-it-works-section">
         <div className="section-header">
-          <h2 className="section-title">🎉 Oferta Especial de Lançamento</h2>
-          <p className="section-subtitle">Todos os planos GRATUITOS por 1 ano completo!</p>
+          <h2 className="section-title">🚀 Como Funciona</h2>
+          <p className="section-subtitle">Sua cantina digital em 3 passos simples</p>
         </div>
-        <div className="pricing-grid">
-          <div className="pricing-card">
-            <div className="plan-header">
-              <h3 className="plan-name">Básico</h3>
-              <div className="plan-price">
-                <span className="price">Grátis</span>
-                <span className="period">por 1 ano</span>
+        <div className="steps-container">
+          <div className="steps-timeline"></div>
+          <div className="steps-grid">
+            <div className="step-card step-1">
+              <div className="step-number">1</div>
+              <div className="step-icon-wrapper">
+                <div className="step-icon">🛰️</div>
+                <div className="step-glow"></div>
+              </div>
+              <h3 className="step-title">Explore o Menu</h3>
+              <p className="step-description">Descubra deliciosos lanches, bebidas e sobremesas com fotos e preços atualizados</p>
+              <div className="step-features">
+                <span className="feature-tag">📸 Fotos HD</span>
+                <span className="feature-tag">💰 Preços em tempo real</span>
               </div>
             </div>
-            <ul className="plan-features">
-              <li>✅ Até 50 pedidos/mês</li>
-              <li>✅ Menu digital</li>
-              <li>✅ Pagamentos básicos</li>
-              <li>✅ Suporte por email</li>
-            </ul>
-            <Link to="/cadastroaluno" className="plan-button basic">
-              Começar Grátis
-            </Link>
-          </div>
-          <div className="pricing-card featured">
-            <div className="plan-badge">Mais Popular</div>
-            <div className="plan-header">
-              <h3 className="plan-name">Profissional</h3>
-              <div className="plan-price">
-                <span className="price">Grátis</span>
-                <span className="period">por 1 ano</span>
+            <div className="step-card step-2">
+              <div className="step-number">2</div>
+              <div className="step-icon-wrapper">
+                <div className="step-icon">🚀</div>
+                <div className="step-glow"></div>
+              </div>
+              <h3 className="step-title">Pagamento Instantâneo</h3>
+              <p className="step-description">Pague com segurança total usando PIX, cartão ou dinheiro na retirada</p>
+              <div className="step-features">
+                <span className="feature-tag">🔒 100% Seguro</span>
+                <span className="feature-tag">⚡ Super Rápido</span>
               </div>
             </div>
-            <ul className="plan-features">
-              <li>✅ Pedidos ilimitados</li>
-              <li>✅ Relatórios avançados</li>
-              <li>✅ Gestão de estoque</li>
-              <li>✅ Suporte prioritário</li>
-              <li>✅ App personalizado</li>
-            </ul>
-            <Link to="/cadastroaluno" className="plan-button professional">
-              Escolher Plano
-            </Link>
-          </div>
-          <div className="pricing-card">
-            <div className="plan-header">
-              <h3 className="plan-name">Enterprise</h3>
-              <div className="plan-price">
-                <span className="price">Grátis</span>
-                <span className="period">por 1 ano</span>
+            <div className="step-card step-3">
+              <div className="step-number">3</div>
+              <div className="step-icon-wrapper">
+                <div className="step-icon">🎉</div>
+                <div className="step-glow"></div>
+              </div>
+              <h3 className="step-title">Retire e Aproveite</h3>
+              <p className="step-description">Receba notificação quando estiver pronto e retire sem filas com seu código QR</p>
+              <div className="step-features">
+                <span className="feature-tag">🔔 Notificações</span>
+                <span className="feature-tag">📱 Código QR</span>
               </div>
             </div>
-            <ul className="plan-features">
-              <li>✅ Múltiplas cantinas</li>
-              <li>✅ API personalizada</li>
-              <li>✅ Integração ERP</li>
-              <li>✅ Suporte 24/7</li>
-              <li>✅ Consultoria dedicada</li>
-            </ul>
-            <Link to="/cadastroaluno" className="plan-button enterprise">
-              Começar Grátis
-            </Link>
           </div>
+        </div>
+        <div className="cta-bottom">
+          <Link to="/cadastroaluno" className="btn-start-now">
+            🎆 Experimentar Agora - É Grátis!
+          </Link>
         </div>
       </section>
 
@@ -324,7 +314,7 @@ const PaginaInicial = () => {
           <div className="footer-section">
             <div className="footer-logo">
               <span className="logo-icon">🍽️</span>
-              <span className="logo-text">FinnTech Cantina</span>
+              <span className="logo-text">FiebFood</span>
             </div>
             <p className="footer-description">
               A plataforma completa para modernizar cantinas escolares
@@ -334,7 +324,7 @@ const PaginaInicial = () => {
             <h4 className="footer-title">Produto</h4>
             <ul className="footer-links">
               <li><a href="#features">Recursos</a></li>
-              <li><a href="#pricing">Preços</a></li>
+              <li><a href="#pricing">Como Funciona</a></li>
             </ul>
           </div>
           <div className="footer-section">
@@ -351,7 +341,7 @@ const PaginaInicial = () => {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; 2024 FinnTech Cantina. Todos os direitos reservados.</p>
+          <p>&copy; 2024 FiebFood. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>

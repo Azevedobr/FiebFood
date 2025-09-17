@@ -116,10 +116,10 @@ class TermsScreen extends StatelessWidget {
     switch (language) {
       case 'pt':
         return '''1. ACEITAÇÃO DOS TERMOS
-Ao utilizar o FinnTech, você concorda com estes termos de uso.
+Ao utilizar o FiebFood, você concorda com estes termos de uso.
 
 2. USO DO APLICATIVO
-O FinnTech é destinado para encontrar produtos saudáveis. Você deve usar o aplicativo de forma responsável.
+O FiebFood é destinado para encontrar produtos saudáveis. Você deve usar o aplicativo de forma responsável.
 
 3. CONTA DO USUÁRIO
 Você é responsável por manter a segurança de sua conta e senha.
@@ -128,7 +128,7 @@ Você é responsável por manter a segurança de sua conta e senha.
 Respeitamos sua privacidade conforme nossa Política de Privacidade.
 
 5. LIMITAÇÃO DE RESPONSABILIDADE
-O FinnTech não se responsabiliza por danos indiretos ou consequenciais.
+O FiebFood não se responsabiliza por danos indiretos ou consequenciais.
 
 6. MODIFICAÇÕES
 Podemos modificar estes termos a qualquer momento.
@@ -137,10 +137,10 @@ Podemos modificar estes termos a qualquer momento.
 Para dúvidas, entre em contato conosco através do aplicativo.''';
       case 'en':
         return '''1. ACCEPTANCE OF TERMS
-By using FinnTech, you agree to these terms of use.
+By using FiebFood, you agree to these terms of use.
 
 2. USE OF APPLICATION
-FinnTech is intended for finding healthy products. You must use the app responsibly.
+FiebFood is intended for finding healthy products. You must use the app responsibly.
 
 3. USER ACCOUNT
 You are responsible for maintaining the security of your account and password.
@@ -149,7 +149,7 @@ You are responsible for maintaining the security of your account and password.
 We respect your privacy according to our Privacy Policy.
 
 5. LIMITATION OF LIABILITY
-FinnTech is not responsible for indirect or consequential damages.
+FiebFood is not responsible for indirect or consequential damages.
 
 6. MODIFICATIONS
 We may modify these terms at any time.
@@ -158,10 +158,10 @@ We may modify these terms at any time.
 For questions, contact us through the application.''';
       case 'es':
         return '''1. ACEPTACIÓN DE TÉRMINOS
-Al usar FinnTech, aceptas estos términos de uso.
+Al usar FiebFood, aceptas estos términos de uso.
 
 2. USO DE LA APLICACIÓN
-FinnTech está destinado para encontrar productos saludables. Debes usar la app responsablemente.
+FiebFood está destinado para encontrar productos saludables. Debes usar la app responsablemente.
 
 3. CUENTA DE USUARIO
 Eres responsable de mantener la seguridad de tu cuenta y contraseña.
@@ -170,7 +170,7 @@ Eres responsable de mantener la seguridad de tu cuenta y contraseña.
 Respetamos tu privacidad según nuestra Política de Privacidad.
 
 5. LIMITACIÓN DE RESPONSABILIDAD
-FinnTech no se responsabiliza por daños indirectos o consecuenciales.
+FiebFood no se responsabiliza por daños indirectos o consecuenciales.
 
 6. MODIFICACIONES
 Podemos modificar estos términos en cualquier momento.

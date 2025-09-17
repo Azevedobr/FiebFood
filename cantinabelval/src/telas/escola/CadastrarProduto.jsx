@@ -184,7 +184,7 @@ const CadastrarProduto = () => {
         <div className="sidebar-content">
           <div className="brand">
             <div className="brand-icon">🍔</div>
-            <h2>FinnFood</h2>
+            <h2>FiebFood</h2>
             <p>Admin Panel</p>
           </div>
           

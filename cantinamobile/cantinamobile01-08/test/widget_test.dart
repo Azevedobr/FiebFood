@@ -5,10 +5,10 @@ import 'package:tcc/main.dart'; // Atualize o caminho se necessário
 void main() {
   testWidgets('Splash screen loads and navigates to Login', (WidgetTester tester) async {
     // Inicializa o app
-    await tester.pumpWidget(const FinnTechApp());
+    await tester.pumpWidget(const FiebFoodApp());
 
     // Verifica se a splash screen aparece com texto e botão "Entrar"
-    expect(find.text('FinnTech'), findsOneWidget);
+    expect(find.text('FiebFood'), findsOneWidget);
     expect(find.text('Entrar'), findsOneWidget);
 
     // Toca no botão "Entrar"
@@ -21,7 +21,7 @@ void main() {
   });
 
   testWidgets('Can navigate to Register screen from Splash', (WidgetTester tester) async {
-    await tester.pumpWidget(const FinnTechApp());
+    await tester.pumpWidget(const FiebFoodApp());
 
     // Toca no botão "Criar conta"
     await tester.tap(find.text('Criar conta'));
@@ -33,7 +33,7 @@ void main() {
   });
 
   testWidgets('Can navigate to Forgot Password from Login', (WidgetTester tester) async {
-    await tester.pumpWidget(const FinnTechApp());
+    await tester.pumpWidget(const FiebFoodApp());
 
     // Vai para a tela de login
     await tester.tap(find.text('Entrar'));

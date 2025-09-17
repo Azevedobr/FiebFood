@@ -169,3 +169,4 @@ unlinked_spec.ds
 
 # Chrome device files
 chrome-device/
+/.metadata/

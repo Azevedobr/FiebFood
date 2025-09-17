@@ -1,4 +1,4 @@
-# 📋 Documentação das APIs - FinnFood Backend
+# 📋 Documentação das APIs - FiebFood Backend
 
 ## 🔐 Autenticação
 

@@ -94,7 +94,7 @@ function App() {
         <div className="brand-section">
           <div className="brand-logo">
             <span className="logo-icon">🍔</span>
-            <h2>FinnFood</h2>
+            <h2>FiebFood</h2>
           </div>
           <p className="brand-subtitle">Crie sua conta e comece a pedir!</p>
         </div>

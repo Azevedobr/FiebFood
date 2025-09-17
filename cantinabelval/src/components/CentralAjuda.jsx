@@ -23,7 +23,7 @@ const CentralAjuda = () => {
             <div className="contact-card">
               <div className="contact-icon">📧</div>
               <h3>Email</h3>
-              <p>suporte@finnfood.com</p>
+              <p>suporte@fiebfood.com</p>
               <span>Resposta em até 24h</span>
             </div>
 

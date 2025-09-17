@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './AppHeader.css';
 
-const AppHeader = ({ title = "FinnTech Cantina", subtitle = "Alimentação Saudável", showBack = false, showCart = true }) => {
+const AppHeader = ({ title = "FiebTech Cantina", subtitle = "Alimentação Saudável", showBack = false, showCart = true }) => {
   const navigate = useNavigate();
 
   const handleBack = () => {

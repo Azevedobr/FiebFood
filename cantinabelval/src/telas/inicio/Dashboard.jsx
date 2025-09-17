@@ -155,7 +155,7 @@ const Dashboard = () => {
           <div className="logo-container">
             <div className="logo-icon">🍽️</div>
             <div className="logo-text">
-              <h1 className="logo-title">FinnFood</h1>
+              <h1 className="logo-title">FiebFood</h1>
               <span className="logo-subtitle">Painel Escola</span>
             </div>
           </div>
@@ -188,10 +188,6 @@ const Dashboard = () => {
           <div className="time-display">
             <FontAwesomeIcon icon={faClock} />
             <span>{currentTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>
-          </div>
-          <div className="notification-bell">
-            <FontAwesomeIcon icon={faBell} />
-            <span className="notification-badge">3</span>
           </div>
         </div>
       </header>

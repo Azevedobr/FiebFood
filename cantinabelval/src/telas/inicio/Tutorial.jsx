@@ -19,7 +19,7 @@ const Tutorial = () => {
   const steps = [
     {
       id: 1,
-      title: "Bem-vindo ao FinnFood! 🎉",
+      title: "Bem-vindo ao FiebFood! 🎉",
       description: "Vamos te ensinar como fazer seu primeiro pedido de forma rápida e fácil.",
       icon: "🍽️",
       content: (
@@ -28,7 +28,7 @@ const Tutorial = () => {
             <div className="phone-demo">
               <div className="screen">
                 <div className="app-logo">🍽️</div>
-                <div className="welcome-text">FinnFood</div>
+                <div className="welcome-text">FiebFood</div>
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@ const Tutorial = () => {
     {
       id: 6,
       title: "Pronto! Você é um expert! 🎓",
-      description: "Agora você sabe como usar o FinnFood. Que tal fazer seu primeiro pedido?",
+      description: "Agora você sabe como usar o FiebFood. Que tal fazer seu primeiro pedido?",
       icon: "🎉",
       content: (
         <div className="tutorial-complete">

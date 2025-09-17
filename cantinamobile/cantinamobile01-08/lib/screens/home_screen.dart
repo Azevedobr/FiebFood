@@ -222,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Column(
             children: [
               Text(
-                'FinnTech Cantina',
+                'FiebFood Cantina',
                 style: GoogleFonts.poppins(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

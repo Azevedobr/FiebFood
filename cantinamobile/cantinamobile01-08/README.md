@@ -1,4 +1,4 @@
-# FinnTech - App de Alimentação Saudável 🥗
+# FiebFood - App de Alimentação Saudável 🥗
 
 Um aplicativo Flutter moderno e elegante para encontrar os melhores produtos saudáveis.
 
